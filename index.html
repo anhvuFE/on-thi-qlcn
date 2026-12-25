@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ôn thi QLCN — Quản lý & Chuyển giao Công nghệ</title>
+<title>Ôn thi Logistics — Trắc nghiệm</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -179,7 +179,7 @@
   <div class="bar-in">
     <div class="logo">
       <span class="mk"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>
-      <span class="nm">Ôn thi QLCN</span>
+      <span class="nm">Ôn thi Logistics</span>
     </div>
     <button class="bar-home" id="homeBtn">Trang chủ</button>
   </div>
@@ -193,8 +193,8 @@
 const DATA = window.QUIZ_DATA;
 const app = document.getElementById('app');
 const LS = {
-  get(k,d){ try{ const v=localStorage.getItem('qlcn_'+k); return v===null?d:JSON.parse(v) }catch(e){ return d } },
-  set(k,v){ try{ localStorage.setItem('qlcn_'+k, JSON.stringify(v)) }catch(e){} }
+  get(k,d){ try{ const v=localStorage.getItem('logi_'+k); return v===null?d:JSON.parse(v) }catch(e){ return d } },
+  set(k,v){ try{ localStorage.setItem('logi_'+k, JSON.stringify(v)) }catch(e){} }
 };
 const L=['A','B','C','D'];
 function esc(s){ return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
@@ -220,7 +220,7 @@ function renderHome(){
   const best=LS.get('bestExam',null);
   app.innerHTML=`
     <div class="hero">
-      <h1>Quản lý &amp; Chuyển giao Công nghệ</h1>
+      <h1>Trắc nghiệm Logistics</h1>
       <div class="tags">
         <span class="pill"><b>${DATA.total}</b> câu hỏi</span>
         <span class="pill"><b>${DATA.chapters.length}</b> chương</span>
@@ -320,7 +320,7 @@ function startWrong(){
 function renderSearch(){
   const all=allQuestions();
   app.innerHTML=`<div class="lead">Tra cứu</div><p class="leadsub">Tìm câu hỏi theo từ khoá — đáp án đúng được đánh dấu xanh.</p>
-    <div class="sbox"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input type="text" id="sq" placeholder="technoware, chuyển giao, đổi mới…"></div>
+    <div class="sbox"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input type="text" id="sq" placeholder="vận đơn, hải quan, Incoterms…"></div>
     <div id="sres"></div>`;
   const inp=document.getElementById('sq'),res=document.getElementById('sres');
   function norm(s){ return s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/đ/g,'d'); }
@@ -337,7 +337,7 @@ function renderSearch(){
 // ---------- QUIZ RUNNER ----------
 let Q=null;
 function startQuiz(pool,opts){
-  Q={pool,opts,i:0,items:pool.map(q=>{const order=opts.shuffleOpts?shuffle([0,1,2,3]):[0,1,2,3];return{q,order,picked:null,correctIdx:order.indexOf(q.correct)};}),secondsLeft:opts.timed?pool.length*60:0,timer:null};
+  Q={pool,opts,i:0,items:pool.map(q=>{const base=q.options.map((_,i)=>i);const order=opts.shuffleOpts?shuffle(base):base;return{q,order,picked:null,correctIdx:order.indexOf(q.correct)};}),secondsLeft:opts.timed?pool.length*60:0,timer:null};
   if(opts.timed) startTimer();
   renderQuestion();
 }
